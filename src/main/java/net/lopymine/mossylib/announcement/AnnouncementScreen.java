@@ -4,6 +4,9 @@ import java.util.*;
 import net.lopymine.mossylib.MossyLib;
 import net.lopymine.mossylib.config.MossyLibConfig;
 import net.lopymine.mossylib.gui.*;
+import net.lopymine.mossylib.loader.MossyLoader;
+import net.lopymine.mossylib.utils.ScreenUtils;
+import net.lopymine.mossylib.yacl.TestMossyLibYACLConfigurationScreen;
 import net.lopymine.mossylib.yacl.custom.MossyScreen;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -89,6 +92,16 @@ public class AnnouncementScreen extends Screen implements MossyScreen {
 		this.lockedTooltipShown = null;
 		this.updateContinueButton();
 
+		if (MossyLoader.isDevelopmentEnvironment() && MossyLoader.isModLoaded("yet_another_config_lib_v3", false)) {
+			int developersOffset = 5;
+			int developersPadding = 16;
+			Component developersText = MossyLib.text("announcement.developers");
+			Button developersButton = this.addRenderableWidget(Button.builder(developersText, (button) -> ScreenUtils.set(TestMossyLibYACLConfigurationScreen.createTestScreen(this, true)))
+					.bounds(developersOffset, developersOffset, this.font.width(developersText) + developersPadding, buttonHeight)
+					.build());
+			developersButton.setTooltip(Tooltip.create(MossyLib.text("announcement.developers.tooltip")));
+		}
+
 		int controlsTop = buttonY;
 		int y = buttonY - offset + checkboxOffset;
 		List<Announcement> reversed = new ArrayList<>(this.announcements);
@@ -131,7 +144,12 @@ public class AnnouncementScreen extends Screen implements MossyScreen {
 		List<MessageEntry> entries = new ArrayList<>();
 		int paragraphIndex = 0;
 		for (FormattedText paragraph : this.splitParagraphs(this.announcements.get(0).getMessage())) {
-			if (paragraph.getString().isBlank()) {
+			//? if >=26.4 {
+			String paragraphText = paragraph.getString(Integer.MAX_VALUE);
+			//?} else {
+			/*String paragraphText = paragraph.getString();
+			*///?}
+			if (paragraphText.isBlank()) {
 				entries.add(new MessageEntry(FormattedText.EMPTY, -1));
 				continue;
 			}
@@ -207,7 +225,11 @@ public class AnnouncementScreen extends Screen implements MossyScreen {
 	private List<FormattedText> splitParagraphs(Component message) {
 		List<FormattedText> paragraphs = new ArrayList<>();
 		List<FormattedText> parts = new ArrayList<>();
-		message.visit((style, string) -> {
+		//? if >=26.4 {
+		message.visitUnbounded((style, string) -> {
+		//?} else {
+		/*message.visit((style, string) -> {
+		*///?}
 			String[] split = string.split("\n", -1);
 			for (int i = 0; i < split.length; i++) {
 				if (i > 0) {
@@ -401,8 +423,21 @@ public class AnnouncementScreen extends Screen implements MossyScreen {
 		}
 	}
 
-	//? if >=26.1 {
+	//? if >=26.4 {
 	@Override
+	public void extractRenderState(GuiGraphicsExtractor context) {
+		this.tickState(context.mouseX(), context.mouseY());
+		super.extractRenderState(context);
+		this.renderText(context);
+	}
+
+	@Override
+	public void extractBackground(GuiGraphicsExtractor context) {
+		super.extractBackground(context);
+		this.renderPanel(context);
+	}
+	//?} elif >=26.1 {
+	/*@Override
 	public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
 		this.tickState(mouseX, mouseY);
 		super.extractRenderState(context, mouseX, mouseY, deltaTicks);
@@ -414,7 +449,7 @@ public class AnnouncementScreen extends Screen implements MossyScreen {
 		super.extractBackground(context, mouseX, mouseY, deltaTicks);
 		this.renderPanel(context);
 	}
-	//?} elif >=1.21.1 {
+	*///?} elif >=1.21.1 {
 	/*@Override
 	public void render(GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
 		this.tickState(mouseX, mouseY);

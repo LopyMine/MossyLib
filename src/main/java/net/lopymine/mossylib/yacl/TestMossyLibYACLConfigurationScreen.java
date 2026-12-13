@@ -2,17 +2,19 @@ package net.lopymine.mossylib.yacl;
 
 import dev.isxander.yacl3.api.Option;
 import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
+import dev.isxander.yacl3.gui.YACLScreen;
 import java.util.List;
 import lombok.experimental.ExtensionMethod;
 import net.lopymine.mossylib.MossyLib;
 import net.lopymine.mossylib.announcement.*;
 import net.lopymine.mossylib.yacl.api.*;
+import net.lopymine.mossylib.yacl.custom.MossyLibYACLScreen;
 import net.lopymine.mossylib.config.*;
 import net.lopymine.mossylib.utils.ModMenuUtils;
 import net.lopymine.mossylib.yacl.extension.SimpleOptionExtension;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import java.util.function.Function;
+import java.util.function.*;
 import org.jetbrains.annotations.Nullable;
 
 @ExtensionMethod(SimpleOptionExtension.class)
@@ -25,10 +27,24 @@ public class TestMossyLibYACLConfigurationScreen {
 	}
 
 	public static Screen createTestScreen(Screen parent) {
+		return createTestScreen(parent, false);
+	}
+
+	public static Screen createTestScreen(Screen parent, boolean openDevCategory) {
 		MossyLibConfig defConfig = MossyLibConfig.getNewInstance();
 		MossyLibConfig config = MossyLibConfig.getInstance();
 
-		return SimpleYACLScreen.startBuilder(MossyLib.MOD_ID, parent, config::saveAsync)
+		boolean[] tabSelected = {!openDevCategory};
+		Consumer<YACLScreen> onInit = (screen) -> {
+			if (tabSelected[0] || !config.isDevelopmentActive()) {
+				return;
+			}
+			tabSelected[0] = true;
+			int devCategoryIndex = 1;
+			screen.tabNavigationBar.selectTab(devCategoryIndex, false);
+		};
+
+		return SimpleYACLScreen.startBuilder(MossyLib.MOD_ID, parent, MossyLibYACLScreen::new, config::saveAsync, onInit)
 				.categories(getGeneralCategory(defConfig, config), getDevCategory(config, defConfig.getDevConfig(), config.getDevConfig()))
 				.build();
 	}

@@ -36,5 +36,7 @@
 	"${mod_id}.announcement.continue": "Продолжить",
 	"${mod_id}.announcement.continue.countdown": "Продолжить (%s)",
 	"${mod_id}.announcement.continue.locked": "Простите, это объявление действительно важное.\nПожалуйста, прочитайте его. Спасибо за терпение.",
+	"${mod_id}.announcement.developers": "Для разработчиков",
+	"${mod_id}.announcement.developers.tooltip": "Открывает экран настройки объявлений от MossyLib. Если вы видите эту кнопку, значит вы запустили игру в режиме разработчика.",
 	"${mod_id}.announcement.option.mod": "[%s] %s"
 }

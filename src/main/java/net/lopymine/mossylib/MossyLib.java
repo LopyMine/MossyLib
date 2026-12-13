@@ -9,7 +9,7 @@ public class MossyLib {
 
 	public static final String MOD_NAME = /*$ mod_name*/ "MossyLib";
 	public static final String MOD_ID = /*$ mod_id*/ "mossylib";
-	public static final String YACL_DEPEND_VERSION = /*$ yacl*/ "3.9.6+26.3-fabric";
+	public static final String YACL_DEPEND_VERSION = /*$ yacl*/ "3.9.12+26.4-fabric";
 
 	public static final MossyLogger LOGGER = new MossyLogger(MOD_NAME);
 

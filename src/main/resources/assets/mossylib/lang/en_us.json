@@ -36,5 +36,7 @@
 	"${mod_id}.announcement.continue": "Continue",
 	"${mod_id}.announcement.continue.countdown": "Continue (%s)",
 	"${mod_id}.announcement.continue.locked": "Sorry, this announcement is really important.\nPlease read it. Thank you for your patience.",
+	"${mod_id}.announcement.developers": "For developers",
+	"${mod_id}.announcement.developers.tooltip": "Opens the MossyLib announcements settings screen. If you can see this button, you have launched the game in a development environment.",
 	"${mod_id}.announcement.option.mod": "[%s] %s"
 }

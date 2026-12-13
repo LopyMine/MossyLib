@@ -10,6 +10,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import java.util.List;
 
+//? if >=26.4 {
+import net.minecraft.client.gui.GuiPipeline;
+//?}
+
 @SuppressWarnings("unused")
 public class DrawUtils {
 
@@ -47,24 +51,31 @@ public class DrawUtils {
 
 	//? if >=1.21 {
 	public static void drawGuiTexture(GuiGraphicsExtractor context, Identifier sprite, int x, int y, int width, int height) {
-		context.blitSprite(
-				/*? if >=1.21.6 {*/ net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,
-				 /*?} elif >=1.21.2 {*/ /*net.minecraft.client.renderer.RenderType::guiTextured,
-				 *//*?}*/
+		//? if >=26.4 {
+		context.blitSprite(GuiPipeline.TEXTURED, sprite, x, y, width, height);
+		//?} else {
+		/*context.blitSprite(
+				/^? if >=1.21.6 {^/ net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,
+				 /^?} elif >=1.21.2 {^/ /^net.minecraft.client.renderer.RenderType::guiTextured,
+				 ^//^?}^/
 				sprite,
 				x,
 				y,
 				width,
 				height
 		);
+		*///?}
 	}
 	//?}
 
 	public static void drawTexture(GuiGraphicsExtractor context, Identifier sprite, int x, int y, float u, float v, int width, int height, int textureWidth, int textureHeight) {
-		context.blit(
-				/*? if >=1.21.6 {*/ net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,
-				/*?} elif >=1.21.2 {*/ /*net.minecraft.client.renderer.RenderType::guiTextured,
-				 *//*?}*/
+		//? if >=26.4 {
+		context.blit(GuiPipeline.TEXTURED, sprite, x, y, u, v, width, height, textureWidth, textureHeight);
+		//?} else {
+		/*context.blit(
+				/^? if >=1.21.6 {^/ net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,
+				/^?} elif >=1.21.2 {^/ /^net.minecraft.client.renderer.RenderType::guiTextured,
+				 ^//^?}^/
 				sprite,
 				x,
 				y,
@@ -75,26 +86,31 @@ public class DrawUtils {
 				textureWidth,
 				textureHeight
 		);
+		*///?}
 	}
 
 	public static void drawTooltip(GuiGraphicsExtractor context, List<ClientTooltipComponent> list, int x, int y) {
-		context.
+		//? if >=26.4 {
+		context.tooltip(Minecraft.getInstance().font, list, x, y, DefaultTooltipPositioner.INSTANCE, null, 0);
+		//?} else {
+		/*context.
 		//? if >=26.1 {
 		tooltip
 		//?} elif >=1.21.6 {
-		/*renderTooltip
-		*///?} else {
-		/*renderTooltipInternal
-		*///?}
+		/^renderTooltip
+		^///?} else {
+		/^renderTooltipInternal
+		^///?}
 		(
 				Minecraft.getInstance().font,
 				list,
 				x,
 				y,
 				DefaultTooltipPositioner.INSTANCE
-				/*? >=1.21.2 {*/,null/*?}*/
-				/*? >=26.3 {*/,false/*?}*/
+				/^? >=1.21.2 {^/,null/^?}^/
+				/^? >=26.3 {^/,false/^?}^/
 		);
+		*///?}
 	}
 
 	// old

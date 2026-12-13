@@ -12,6 +12,10 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.*;
 import org.jetbrains.annotations.Nullable;
 
+//? if >=26.4 {
+import net.minecraft.core.Holder;
+//?}
+
 public class MossyToasts {
 
 	public static final Identifier DEFAULT_BACKGROUND = MossyLib.spriteId("transparency/toast/toast");
@@ -72,7 +76,11 @@ public class MossyToasts {
 		*///?}
 	}
 
-	private static void playSound(SoundEvent sound) {
+	//? if >=26.4 {
+	private static void playSound(Holder<SoundEvent> sound) {
+	//?} else {
+	/*private static void playSound(SoundEvent sound) {
+	*///?}
 		Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sound, 1.0F, 1.0F));
 	}
 

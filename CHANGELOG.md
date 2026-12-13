@@ -1,5 +1,2 @@
-- Added announcements API
-- Added "Development" config category with some development options
-- Better MossyScreen style
-- Added toasts API in mossy style
-- Fixed some bugs
+- Ported to 26.4
+- Fixes for MossyScreen, etc.

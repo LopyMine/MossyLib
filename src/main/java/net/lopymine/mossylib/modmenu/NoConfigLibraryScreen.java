@@ -22,7 +22,13 @@ import com.mojang.blaze3d.Blaze3D;
 public class NoConfigLibraryScreen {
 
 	private static final Set<String> ALLOWED_PROTOCOLS = Sets.newHashSet("http", "https");
+	//? if fabric {
 	private static final String YACL_MODRINTH_LINK = "https://modrinth.com/mod/yacl/versions?l=fabric&g=";
+	//?} elif neoforge {
+	/*private static final String YACL_MODRINTH_LINK = "https://modrinth.com/mod/yacl/versions?l=neoforge&g=";
+	*///?} else {
+	/*private static final String YACL_MODRINTH_LINK = "https://modrinth.com/mod/yacl/versions?l=forge&g=";
+	*///?}
 
 	private NoConfigLibraryScreen() {
 		throw new IllegalStateException("Screen class, use createScreen(...) method!");
