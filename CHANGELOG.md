@@ -1,2 +1,1 @@
-- Ported to 26.4
-- Fixes for MossyScreen, etc.
+- New commands API

@@ -11,7 +11,7 @@ public class MossyAnnouncements {
 
 	private static final List<Announcement> ANNOUNCEMENTS = new ArrayList<>();
 
-	public static void register(Announcement announcement) {
+	public static synchronized void register(Announcement announcement) {
 		for (Announcement registered : ANNOUNCEMENTS) {
 			if (registered.getKey().equals(announcement.getKey())) {
 				MossyLibClient.LOGGER.warn("Announcement \"{}\" is already registered, skipping it", announcement.getKey());
